@@ -578,7 +578,7 @@ function buildWhatsAppMessage() {
     lines.push("");
     lines.push("Lieferadresse:");
     lines.push(state.address.name);
-    lines.push(state.address.street);
+    lines.push(state.address.street);<br>
     if (state.address.extra) lines.push(`Zusatzinformation: ${state.address.extra}`);
     lines.push(`${state.address.postcode} ${state.address.city}`);
   } else {
