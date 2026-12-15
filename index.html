@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Bestelle bequem bei Döner Nr. 1 in Derenburg.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Döner Nr. 1">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>Döner Nr. 1 – Online bestellen</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple.png">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #171717;
+      --panel: #222222;
+      --panel2: #2c2c2c;
+      --input-bg: #151515;
+      --input-border: #555555;
+      --gold: #f2a900;
+      --gold2: #ffc43d;
+      --text: #f7f7f7;
+      --muted: #bdbdbd;
+      --border: #3b3b3b;
+      --danger: #b83b32;
+      --green: #238a50;
+      --header-veil-top: rgba(17, 17, 17, 0.72);
+      --header-veil-bottom: rgba(23, 23, 23, 0.88);
+      --share-bg: rgba(44, 44, 44, 0.9);
+      --choice-active-bg: #3a2c0c;
+      --card-bg: #191919;
+      --modal-bg: #242424;
+      --badge-bg: #3a2614;
+      --shadow-text: 0 2px 10px rgba(0, 0, 0, 0.85);
+      --shadow-sub: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    body.light-theme {
+      color-scheme: light;
+      --bg: #efe5d1;
+      --panel: #f7f0e2;
+      --panel2: #eadec6;
+      --input-bg: #fffaf0;
+      --input-border: #b8a582;
+      --gold: #c98200;
+      --gold2: #8c5600;
+      --text: #241c12;
+      --muted: #5c4d3b;
+      --border: #d2c1a3;
+      --header-veil-top: rgba(239, 229, 209, 0.74);
+      --header-veil-bottom: rgba(239, 229, 209, 0.90);
+      --share-bg: rgba(247, 240, 226, 0.92);
+      --choice-active-bg: #e5cfa3;
+      --card-bg: #fbf6ec;
+      --modal-bg: #f7f0e2;
+      --badge-bg: #e5cfa3;
+      --shadow-text: 0 1px 6px rgba(239, 229, 209, 0.9);
+      --shadow-sub: 0 1px 4px rgba(239, 229, 209, 0.85);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 0;
+    }
+
+    .top {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, var(--header-veil-top) 0%, var(--header-veil-bottom) 100%),
+        url("./file_0000000003088210bcd6e6a5ed21cf2f.png") center/cover no-repeat;
+      border-bottom: 3px solid var(--gold);
+      padding: 26px 16px;
+      text-align: center;
+    }
+
+    .top > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      font-size: clamp(27px, 7vw, 40px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin: 0;
+      text-shadow: var(--shadow-text);
+    }
+
+    .brand span { color: var(--gold); }
+
+    .subtitle {
+      color: var(--text);
+      margin: 5px 0 0;
+      text-shadow: var(--shadow-sub);
+    }
+
+    .store-address {
+      margin-top: 12px;
+      font-size: 14px;
+      text-shadow: var(--shadow-sub);
+    }
+
+    .share-button {
+      background: var(--share-bg);
+      color: var(--gold2);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    a { color: var(--gold2); }
+
+    main {
+      width: min(100% - 24px, 760px);
+      margin: 18px auto 40px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .choice {
+      background: var(--panel2);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 13px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .choice.active {
+      border-color: var(--gold);
+      background: var(--choice-active-bg);
+      color: var(--gold2);
+    }
+
+    .field { margin: 12px 0; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 12px;
+      min-height: 44px;
+    }
+
+    textarea { min-height: 72px; resize: vertical; }
+
+    .small-button {
+      background: transparent;
+      color: var(--gold2);
+      padding: 7px 0;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .category-list { display: grid; gap: 9px; }
+
+    .category-button {
+      width: 100%;
+      background: var(--panel2);
+      color: var(--text);
+      padding: 14px;
+      border-radius: 9px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .category-button.active {
+      background: var(--choice-active-bg);
+      color: var(--gold2);
+      outline: 1px solid var(--gold);
+    }
+
+    .category-content {
+      padding: 10px 0 2px;
+    }
+
+    .menu-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .item-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .item-name { font-weight: 800; }
+
+    .item-number {
+      color: var(--gold);
+      margin-right: 5px;
+    }
+
+    .item-price {
+      color: var(--gold2);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .item-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 7px 0 10px;
+    }
+
+    .item-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 85px;
+      gap: 9px;
+      align-items: end;
+    }
+
+    .item-controls .field { margin: 0; }
+
+    .add-button, .primary-button {
+      background: var(--gold);
+      color: #171717;
+      border-radius: 9px;
+      padding: 12px 15px;
+      font-weight: 900;
+    }
+
+    .add-button { width: 100%; margin-top: 10px; }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .cart-row:last-child { border-bottom: 0; }
+
+    .cart-name { font-weight: 700; }
+
+    .cart-detail {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .remove-button {
+      background: transparent;
+      color: var(--danger);
+      padding: 4px;
+      font-size: 13px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 900;
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+      margin-top: 8px;
+    }
+
+    .whatsapp-button {
+      width: 100%;
+      background: var(--green);
+      color: white;
+      border-radius: 10px;
+      padding: 15px;
+      font-weight: 900;
+      font-size: 17px;
+      margin-top: 14px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 9px;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 20px 10px;
+    }
+
+    .modal-backdrop, .closed-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop {
+      background: rgba(0,0,0,.88);
+    }
+
+    .modal {
+      width: min(100%, 480px);
+      background: var(--modal-bg);
+      color: var(--text);
+      border: 1px solid var(--gold);
+      border-radius: 15px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 { color: var(--gold2); }
+
+    .theme-switch-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+    }
+
+    .theme-switch-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .theme-switch-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .theme-switch-box input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .modal-actions button { flex: 1; }
+
+    .secondary-button {
+      background: var(--panel2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      font-weight: 700;
+    }
+
+    .closed-card {
+      background: var(--modal-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      width: min(100%, 420px);
+    }
+
+    .closed-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .closed-card h2 {
+      color: var(--text);
+      font-size: 26px;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .closed-subtitle {
+      color: var(--gold2);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 20px;
+      line-height: 1.25;
+    }
+
+    .closed-photo-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .closed-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .closed-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--gold2);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .closed-footer-note {
+      color: var(--text);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (min-width: 650px) {
+      main { margin-top: 24px; }
+      .panel { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <h1 class="brand">DÖNER <span>NR. 1</span></h1>
+    <p class="subtitle">Frisch. Lecker. Direkt bestellt.</p>
+    <div class="store-address">
+      Blankenburger Str. 1 · 38895 Blankenburg (Harz)-Derenburg<br>
+      <a href="https://www.google.com/maps/search/?api=1&query=D%C3%B6ner+Nr.+1%2C+Blankenburger+Str.+1%2C+38895+Derenburg"
+         target="_blank" rel="noopener">Standort auf Google Maps öffnen</a>
+    </div>
+    <button type="button" class="share-button" id="shareAppBtn">
+      🔗 App teilen
+    </button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Deine Bestellung</h2>
+
+      <div class="choice-row">
+        <button type="button" class="choice active" id="deliveryBtn">🚗 Lieferung</button>
+        <button type="button" class="choice" id="pickupBtn">🛍️ Abholung</button>
+      </div>
+
+      <div id="deliveryFields">
+        <div class="field">
+          <label for="addressDisplay">Deine Lieferadresse</label>
+          <div id="addressDisplay" class="muted">Noch keine Lieferadresse hinterlegt.</div>
+          <button type="button" class="small-button" id="editAddress">Lieferadresse &amp; Einstellungen</button>
+        </div>
+      </div>
+
+      <div id="pickupFields" class="hidden">
+        <div class="field">
+          <label for="pickupName">Dein Name (für Abholung)</label>
+          <input type="text" id="pickupName" autocomplete="name" placeholder="Dein Name">
+        </div>
+        <div class="field">
+          <label for="pickupTime">Gewünschte Abholzeit</label>
+          <select id="pickupTime"></select>
+        </div>
+        <p class="hint">Bitte wähle eine Abholzeit innerhalb der Öffnungszeiten.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Unsere Speisekarte</h2>
+      <p class="muted">Wähle eine Kategorie aus, um die Gerichte anzuzeigen.</p>
+      <div id="menuContainer">
+        <p class="empty">Speisekarte wird geladen …</p>
+      </div>
+    </section>
+
+    <section class="panel" id="cartPanel">
+      <h2>Dein Warenkorb</h2>
+      <div id="cartItems">
+        <p class="empty">Du hast noch nichts ausgewählt.</p>
+      </div>
+      <div class="total-line">
+        <span>Gesamtsumme</span>
+        <span id="cartTotal">0,00 €</span>
+      </div>
+      <button type="button" class="whatsapp-button" id="sendOrder">
+        Bestellung per WhatsApp senden
+      </button>
+      <p class="hint">WhatsApp öffnet sich mit deiner Bestellung. Bitte prüfe die Angaben und sende die Nachricht dort selbst ab. Der Gesamtbetrag wird nur hier angezeigt.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Döner Nr. 1 · Blankenburger Str. 1 · Derenburg
+  </footer>
+
+  <div class="modal-backdrop hidden" id="deliveryCutoffModal">
+    <div class="modal">
+      <h2>Lieferung bis 20:30 Uhr</h2>
+      <p class="muted">Ab 20:30 Uhr nehmen wir keine Lieferbestellungen mehr an. Möchtest du deine Bestellung stattdessen abholen oder stornieren?</p>
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="cancelOrderBtn">Bestellung stornieren</button>
+        <button type="button" class="primary-button" id="orderPickupBtn">Bestellen und abholen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="addressModal">
+    <div class="modal">
+      <h2>Deine Lieferadresse &amp; Einstellungen</h2>
+      <p class="muted">Diese Angaben werden nur auf diesem Gerät gespeichert und können jederzeit geändert werden. Lieferung bis max. 10 km ab Döner Nr. 1 (Derenburg).</p>
+
+      <div class="theme-switch-box">
+        <div>
+          <div class="theme-switch-title">Heller Modus (Beige)</div>
+          <div class="theme-switch-sub">Schaltet App &amp; Kopfbild-Schleier auf warmes Beige um</div>
+        </div>
+        <input type="checkbox" id="lightThemeToggle" aria-label="Heller Modus (Beige)">
+      </div>
+
+      <div class="field">
+        <label for="customerName">Name</label>
+        <input id="customerName" autocomplete="name" placeholder="Dein Name">
+      </div>
+      <div class="field">
+        <label for="street">Straße und Hausnummer</label>
+        <input id="street" autocomplete="street-address" placeholder="Straße und Hausnummer">
+      </div>
+      <div class="field">
+        <label for="addressExtra">Zusatzinformation</label>
+        <input id="addressExtra" placeholder="z. B. Klingel, Etage, Hinterhof (optional)">
+      </div>
+      <div class="field">
+        <label for="postcode">Postleitzahl</label>
+        <input id="postcode" autocomplete="postal-code" placeholder="PLZ">
+      </div>
+      <div class="field">
+        <label for="city">Ort</label>
+        <input id="city" autocomplete="address-level2" placeholder="Ort">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="skipAddress">Später</button>
+        <button type="button" class="primary-button" id="saveAddress">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="closed-overlay hidden" id="closedOverlay">
+    <div class="closed-card">
+      <div class="closed-top-bar">
+        <span aria-hidden="true">🥙</span>
+        <span>Döner Bestellung</span>
+      </div>
+      <h2>Heute Ruhetag.</h2>
+      <p class="closed-subtitle">Besuchen Sie uns morgen wieder.</p>
+      <div class="closed-photo-wrap">
+        <img src="./1000282048.png" alt="Döner Nr. 1 – Geschlossen" class="closed-photo">
+      </div>
+      <div class="closed-badge">Dienstags geschlossen</div>
+      <p class="closed-footer-note">Am Mittwoch ist die Bestellung wieder möglich.</p>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
