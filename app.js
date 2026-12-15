@@ -746,14 +746,18 @@ function buildWhatsAppMessage() {
       return null;
     }
 
-    lines.push("Hallo, wir möchten gern bestellen zum liefern.");
+    lines.push("Hallo, wir möchten gern bestellen zum *liefern*.");
     lines.push("");
-    lines.push("Lieferadresse:");
-    lines.push(state.address.name);
+    lines.push("*Lieferadresse:*");
+    lines.push("");
+
+   lines.push(state.address.name);
     lines.push(state.address.street);
     if (state.address.extra) {
       lines.push("");
-      lines.push(`*Zusatzinformation: ${state.address.extra}*`);
+      lines.push("");
+
+      lines.push(`*Zusatzinformation:* ${state.address.extra}`);
     }
     lines.push(`${state.address.postcode} ${state.address.city}`);
   } else {
@@ -773,7 +777,7 @@ function buildWhatsAppMessage() {
       return null;
     }
 
-    lines.push("Hallo, wir möchten gern bestellen zur Abholung.");
+    lines.push("Hallo, wir möchten gern bestellen zur *Abholung*.");
     lines.push(`Name: ${pickupName}`);
     lines.push(`Gewünschte Abholzeit: ${pickupTime} Uhr`);
   }
